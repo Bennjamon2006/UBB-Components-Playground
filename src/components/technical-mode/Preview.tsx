@@ -11,8 +11,21 @@ export default function Preview({ content }: { content: string }) {
     fetchStyles();
   }, [fetchStyles]);
 
+  if (stylesState.status === "loading") {
+    return <div>Cargando estilos...</div>;
+  }
+
+  if (stylesState.status === "error") {
+    console.error("Error fetching styles:", stylesState.error);
+    return <div>Error al cargar estilos.</div>;
+  }
+
   if (stylesState.status === "success") {
-    console.log("Styles fetched successfully:", stylesState.data);
+    const styles = stylesState.data;
+
+    const styleTag = `<style>${styles}</style>\n`;
+
+    content = styleTag + content;
   }
 
   return (
