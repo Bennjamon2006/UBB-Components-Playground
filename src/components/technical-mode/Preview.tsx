@@ -25,8 +25,6 @@ export default function Preview({ content }: { content: string }) {
     content = buildDocument(stylesState.data, content);
   }
 
-  console.log("Preview content:", content);
-
   return (
     <iframe
       title="Preview"
