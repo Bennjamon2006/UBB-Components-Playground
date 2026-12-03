@@ -1,10 +1,12 @@
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
 import useQuery from "../../hooks/useQuery";
 import stylesService from "../../services/stylesService";
 import buildDocument from "../../utils/buildDocument";
-import type { EditorsPanelState } from "./editors-panel";
+import TechnicalModeContext from "../../context/technical-mode/TechnicalModeContext";
 
-export default function Preview({ editors }: { editors: EditorsPanelState }) {
+export default function Preview() {
+  const { editorsContent } = useContext(TechnicalModeContext);
+
   const { state: stylesState, execute: fetchStyles } = useQuery(
     stylesService.getAllStyleSheets,
   );
@@ -22,10 +24,10 @@ export default function Preview({ editors }: { editors: EditorsPanelState }) {
     return <div>Error al cargar estilos.</div>;
   }
 
-  let content = editors.html;
+  let content = editorsContent.html;
 
   if (stylesState.status === "success") {
-    content = buildDocument(stylesState.data, editors);
+    content = buildDocument(stylesState.data, editorsContent);
   }
 
   return (
