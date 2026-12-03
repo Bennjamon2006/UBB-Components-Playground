@@ -1,90 +1,99 @@
-:root {
-  --color-bg: #111;
-  --color-surface: #1a1a1a;
-  --color-surface-hover: #222;
-  --color-text: #fff;
-  --color-text-muted: #aaa;
-  --color-accent: #4dabf7;
-  --color-border: #333;
-}
-
-.panel {
+.technical-mode {
   display: flex;
+  flex-direction: column;
+
   width: 100%;
   height: 100%;
   min-width: 0;
   min-height: 0;
+
+  overflow: hidden;
+  background-color: #111;
+  color: #ddd;
 }
 
-.panel section {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+/* Toolbar */
+
+.technical-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 1rem;
+
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #333;
+}
+
+.technical-toolbar button {
+  padding: 0.45rem 0.75rem;
+
+  color: #bbb;
+  background-color: transparent;
+  border: 1px solid #444;
+  border-radius: 4px;
+
+  font: inherit;
+  font-size: 0.85rem;
+
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.technical-toolbar button:hover {
+  color: #fff;
+  background-color: #292929;
+  border-color: #666;
+}
+
+.technical-toolbar button:focus-visible {
+  outline: 2px solid #4dabf7;
+  outline-offset: 2px;
+}
+
+/* Workspace */
+
+.technical-workspace {
+  display: flex;
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+/* Editor + Preview */
+
+.technical-workspace > .panel {
+  display: flex;
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.technical-workspace > .panel > section {
   flex: 1;
   min-width: 0;
   min-height: 0;
 }
 
-.panel .tab {
-  display: flex;
-  align-items: center;
-  padding: 0.6rem 1rem;
+/* Preferences */
 
-  color: var(--color-text-muted);
-  background: var(--color-surface);
-  border-top: 2px solid transparent;
+.technical-workspace > .preferences-panel {
+  flex: 0 0 300px;
 
-  user-select: none;
-  cursor: pointer;
-
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
-}
-
-.panel .tab:hover {
-  color: #ddd;
-  background: var(--color-surface-hover);
-}
-
-.panel .tab.active {
-  color: var(--color-text);
-  background: var(--color-bg);
-  border-top-color: var(--color-accent);
-}
-
-.panel .tab:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: -2px;
-}
-
-.panel .tab h2 {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.panel .content {
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
-}
 
-.panel .content textarea,
-.panel .content iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-.panel .content textarea {
-  box-sizing: border-box;
-  padding: 1rem;
-  font-family: monospace;
-  font-size: 1rem;
-  resize: none;
-}
-
-.panel .content iframe {
-  background: white;
+  overflow-y: auto;
+  border-left: 1px solid #333;
 }

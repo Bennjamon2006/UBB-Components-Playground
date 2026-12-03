@@ -1,11 +1,13 @@
-import { useState } from "react";
-
-import "../../styles/technical-mode.css";
-import EditorsPanel from "./editors-panel";
-import type { EditorsPanelState } from "./editors-panel";
+import { useState, useContext } from "react";
+import TechnicalModeContext from "../../context/technical-mode/TechnicalModeContext";
+import EditorsPanel, { type EditorsPanelState } from "./editors-panel";
 import Preview from "./Preview";
+import PreferencesPanel from "./preferences-panel";
+import "../../styles/technical-mode.css";
 
 export default function TechnicalMode() {
+  const { togglePreferences } = useContext(TechnicalModeContext);
+
   const [editorsContent, setEditorsContent] = useState<EditorsPanelState>({
     html: "",
     css: "",
@@ -20,23 +22,27 @@ export default function TechnicalMode() {
   };
 
   return (
-    <div className="panel">
-      <section>
-        <EditorsPanel
-          value={editorsContent}
-          updateValue={handleEditorsContentChange}
-          initialTab="html"
-        />
-      </section>
-      <section>
-        <div className="tab">
-          <h2>Preview</h2>
+    <div className="technical-mode">
+      <header className="technical-toolbar">
+        <button onClick={() => togglePreferences()}>Preferencias</button>
+      </header>
+
+      <div className="technical-workspace">
+        <div className="panel">
+          <section>
+            <EditorsPanel
+              value={editorsContent}
+              updateValue={handleEditorsContentChange}
+            />
+          </section>
+
+          <section>
+            <Preview editors={editorsContent} />
+          </section>
         </div>
 
-        <div className="content">
-          <Preview editors={editorsContent} />
-        </div>
-      </section>
+        <PreferencesPanel />
+      </div>
     </div>
   );
 }
