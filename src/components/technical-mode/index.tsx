@@ -1,25 +1,32 @@
 import { useState } from "react";
 
 import "../../styles/technical-mode.css";
-import CodeEditor from "./CodeEditor";
+import EditorsPanel from "./editors-panel";
+import type { EditorsPanelState } from "./editors-panel";
 import Preview from "./Preview";
 
 export default function TechnicalMode() {
-  const [previewContent, setPreviewContent] = useState<string>("");
+  const [editorsContent, setEditorsContent] = useState<EditorsPanelState>({
+    html: "",
+    css: "",
+    js: "",
+  });
 
-  const handleEditorChange = (value: string) => {
-    setPreviewContent(value);
+  const handleEditorsContentChange = (
+    key: keyof EditorsPanelState,
+    value: string,
+  ) => {
+    setEditorsContent((prev) => ({ ...prev, [key]: value }));
   };
 
   return (
     <div className="panel">
       <section>
-        <div className="tab">
-          <h2>Editor</h2>
-        </div>
-        <div className="content">
-          <CodeEditor onChange={handleEditorChange} value={previewContent} />
-        </div>
+        <EditorsPanel
+          value={editorsContent}
+          updateValue={handleEditorsContentChange}
+          initialTab="html"
+        />
       </section>
       <section>
         <div className="tab">
@@ -27,7 +34,7 @@ export default function TechnicalMode() {
         </div>
 
         <div className="content">
-          <Preview content={previewContent} />
+          <Preview editors={editorsContent} />
         </div>
       </section>
     </div>
