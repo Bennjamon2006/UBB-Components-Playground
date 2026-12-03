@@ -1,99 +1,90 @@
+:root {
+  --color-bg: #111;
+  --color-surface: #1a1a1a;
+  --color-surface-hover: #222;
+  --color-text: #fff;
+  --color-text-muted: #aaa;
+  --color-accent: #4dabf7;
+  --color-border: #333;
+}
+
 .panel {
+  display: flex;
   width: 100%;
   height: 100%;
-
-  display: flex;
+  min-width: 0;
+  min-height: 0;
 }
 
 .panel section {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   flex: 1;
   min-width: 0;
   min-height: 0;
-
-  display: grid;
-  grid-template-rows: auto 1fr;
 }
 
-.panel section .tab {
+.panel .tab {
   display: flex;
-  padding: 0.5rem;
+  align-items: center;
+  padding: 0.6rem 1rem;
 
-  background-color: #1a1a1a;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border-top: 2px solid transparent;
+
+  user-select: none;
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
-.panel section .tab h2 {
-  margin: 0;
+.panel .tab:hover {
+  color: #ddd;
+  background: var(--color-surface-hover);
+}
 
-  font-size: 1.5rem;
+.panel .tab.active {
+  color: var(--color-text);
+  background: var(--color-bg);
+  border-top-color: var(--color-accent);
+}
+
+.panel .tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.panel .tab h2 {
+  margin: 0;
+  font-size: 0.95rem;
   font-weight: 500;
 }
 
-.panel section .content {
+.panel .content {
   min-width: 0;
   min-height: 0;
-
   overflow: hidden;
 }
 
-.panel section .content textarea,
-.panel section .content iframe {
+.panel .content textarea,
+.panel .content iframe {
   display: block;
-
   width: 100%;
   height: 100%;
+  border: none;
 }
 
-.panel section .content textarea {
+.panel .content textarea {
   box-sizing: border-box;
-
   padding: 1rem;
-
   font-family: monospace;
   font-size: 1rem;
-
-  border: none;
   resize: none;
 }
 
-.panel section .content iframe {
-  border: none;
-}
-.panel section .tab {
-  display: flex;
-  align-items: center;
-
-  width: fit-content;
-  padding: 0.6rem 1rem;
-
-  background-color: #1a1a1a;
-  color: #aaa;
-
-  border-top: 2px solid transparent;
-
-  cursor: pointer;
-
-  user-select: none;
-
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.panel section .tab:hover {
-  background-color: #222;
-  color: #ddd;
-}
-
-.panel section .tab.active {
-  color: #fff;
-  background-color: #111;
-
-  border-top-color: #4dabf7;
-}
-
-.panel section .tab h2 {
-  margin: 0;
-
-  font-size: 0.95rem;
-  font-weight: 500;
+.panel .content iframe {
+  background: white;
 }
