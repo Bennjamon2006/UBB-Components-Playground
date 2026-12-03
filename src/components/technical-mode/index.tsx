@@ -34,7 +34,7 @@ export default function TechnicalMode() {
         </div>
 
         <div className="content">
-          <Preview content={editorsContent.html} />
+          <Preview editors={editorsContent} />
         </div>
       </section>
     </div>

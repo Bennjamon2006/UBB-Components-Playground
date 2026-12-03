@@ -1,6 +1,10 @@
 import type { Stylesheet } from "../types/Stylesheet";
+import type { EditorsPanelState } from "../components/technical-mode/editors-panel";
 
-const buildDocument = (stylesheets: Stylesheet[], content: string): string => {
+const buildDocument = (
+  stylesheets: Stylesheet[],
+  editors: EditorsPanelState,
+): string => {
   const styleTags = stylesheets
     .map((stylesheet) => `<style>${stylesheet.css}</style>`)
     .join("\n");
@@ -21,6 +25,18 @@ const buildDocument = (stylesheets: Stylesheet[], content: string): string => {
   </style>
   `;
 
+  const editorsStyles = `
+  <style>
+    ${editors.css}
+  </style>
+  `;
+
+  const editorsScripts = `
+  <script>
+    ${editors.js}
+  </script>
+  `;
+
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -29,9 +45,11 @@ const buildDocument = (stylesheets: Stylesheet[], content: string): string => {
   <title>Preview</title>
   ${rootStyles}
   ${styleTags}
+  ${editorsStyles}
 </head>
 <body>
-  ${content}
+  ${editors.html}
+  ${editorsScripts}
 </body>
 </html>`;
 };
