@@ -5,9 +5,9 @@
   width: 300px;
   height: 100%;
 
-  color: #ddd;
-  background-color: #161616;
-  border-left: 1px solid #333;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  border-left: 1px solid var(--color-border);
 
   font-family: inherit;
 }
@@ -19,27 +19,29 @@
 
   padding: 1rem;
 
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .preferences-header h2 {
-  margin: 0;
   font-size: 1rem;
   font-weight: 600;
 }
 
 .preferences-close {
   padding: 0;
-  color: #999;
+
+  color: var(--color-text-secondary);
   background: none;
   border: none;
 
   font-size: 1.5rem;
   cursor: pointer;
+
+  transition: color 150ms ease;
 }
 
 .preferences-close:hover {
-  color: #fff;
+  color: var(--color-text);
 }
 
 .preferences-content {
@@ -54,13 +56,13 @@
 
   padding: 1rem;
 
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .preferences-section h3 {
-  margin: 0 0 0.75rem;
+  margin-bottom: 0.75rem;
 
-  color: #999;
+  color: var(--color-text-secondary);
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -86,6 +88,6 @@
   height: 16px;
   margin: 0;
 
-  accent-color: #4dabf7;
+  accent-color: var(--color-primary);
   cursor: pointer;
 }

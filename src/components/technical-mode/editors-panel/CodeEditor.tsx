@@ -1,9 +1,11 @@
 import { Editor } from "@monaco-editor/react";
-import type { EditorProps } from "@monaco-editor/react";
+import type { EditorProps, Theme } from "@monaco-editor/react";
+import { useContext } from "react";
+import TechnicalModePreferencesContext from "../../../context/technical-mode-preferences/TechnicaModePreferencesContext";
 
 export interface CodeEditorProps extends Omit<
   EditorProps,
-  "onChange" | "value" | "defaultLanguage"
+  "onChange" | "value" | "language"
 > {
   onChange: (value: string) => void;
   value: string;
@@ -16,6 +18,12 @@ export default function CodeEditor({
   language,
   ...rest
 }: CodeEditorProps) {
+  const { minimap, darkMode, wordWrap } = useContext(
+    TechnicalModePreferencesContext,
+  );
+
+  const theme: Theme = darkMode ? "vs-dark" : "light";
+
   const handleEditorChange = (value: string | undefined) => {
     onChange(value || "");
   };
@@ -23,12 +31,13 @@ export default function CodeEditor({
   return (
     <Editor
       height="100%"
-      defaultLanguage={language}
-      theme="vs-dark"
+      language={language}
+      theme={theme}
       onChange={handleEditorChange}
       value={value}
       options={{
-        minimap: { enabled: false, ...rest.options?.minimap },
+        wordWrap: wordWrap ? "on" : "off",
+        minimap: { enabled: minimap, ...rest.options?.minimap },
         ...rest.options,
       }}
       {...rest}
