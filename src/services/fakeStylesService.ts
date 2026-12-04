@@ -1,8 +1,9 @@
+import type { AvailableStylesheet } from "../types/AvailableStylesheet";
 import type { Stylesheet } from "../types/Stylesheet";
 
 const stylesSheets: Record<string, Stylesheet> = {
   modals: {
-    name: "modals",
+    name: "Modales",
     css: `.modal-open {
     overflow-y: clip !important;
 }
@@ -29,7 +30,7 @@ const stylesSheets: Record<string, Stylesheet> = {
     classes: ["modal-open", "modal"],
   },
   buttons: {
-    name: "buttons",
+    name: "Botones",
     css: `.btn {
     display: inline-block;
     /* background-color: transparent; */
@@ -97,9 +98,17 @@ const getAllStyleSheets = async (): Promise<Stylesheet[]> => {
   return Object.values(stylesSheets);
 };
 
+const getAvailableStylesheets = async (): Promise<AvailableStylesheet[]> => {
+  return Object.keys(stylesSheets).map((key) => ({
+    key,
+    name: stylesSheets[key].name,
+  }));
+};
+
 const fakeStylesService = {
   getStyleSheet,
   getAllStyleSheets,
+  getAvailableStylesheets,
 };
 
 export default fakeStylesService;
