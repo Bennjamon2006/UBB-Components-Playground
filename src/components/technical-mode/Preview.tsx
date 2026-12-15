@@ -1,32 +1,13 @@
-import { useEffect } from "react";
-import useQuery from "../../hooks/useQuery";
-import stylesService from "../../services/stylesService";
+import { useContext } from "react";
 import buildDocument from "../../utils/buildDocument";
-import type { EditorsPanelState } from "./editors-panel";
+import TechnicalModeContext from "../../context/technical-mode/TechnicalModeContext";
+import StylesheetsContext from "../../context/style-sheets/StylesheetsContext";
 
-export default function Preview({ editors }: { editors: EditorsPanelState }) {
-  const { state: stylesState, execute: fetchStyles } = useQuery(
-    stylesService.getAllStyleSheets,
-  );
+export default function Preview() {
+  const { editorsContent } = useContext(TechnicalModeContext);
+  const { stylesheets } = useContext(StylesheetsContext);
 
-  useEffect(() => {
-    fetchStyles();
-  }, [fetchStyles]);
-
-  if (stylesState.status === "loading") {
-    return <div>Cargando estilos...</div>;
-  }
-
-  if (stylesState.status === "error") {
-    console.error("Error fetching styles:", stylesState.error);
-    return <div>Error al cargar estilos.</div>;
-  }
-
-  let content = editors.html;
-
-  if (stylesState.status === "success") {
-    content = buildDocument(stylesState.data, editors);
-  }
+  const content = buildDocument(stylesheets, editorsContent);
 
   return (
     <iframe

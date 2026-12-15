@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import TechnicalModeContext from "../../../context/technical-mode/TechnicalModeContext";
 import HtmlEditor from "./HtmlEditor";
 import CodeEditor from "./CodeEditor";
 import "../../../styles/editors-panel.css";
@@ -39,22 +40,18 @@ const editorsPanelOptions: EditorsPanelOption[] = [
 ];
 
 type EditorsPanelProps = {
-  value: EditorsPanelState;
-  updateValue: (key: keyof EditorsPanelState, value: string) => void;
   initialTab?: keyof EditorsPanelState;
 };
 
-export default function EditorsPanel({
-  value,
-  updateValue,
-  initialTab,
-}: EditorsPanelProps) {
+export default function EditorsPanel({ initialTab }: EditorsPanelProps) {
   const [activeTab, setActiveTab] = useState<keyof EditorsPanelState>(
     initialTab || "html",
   );
+  const { editorsContent, updateEditorsContent } =
+    useContext(TechnicalModeContext);
 
   const handleEditorChange = (key: keyof EditorsPanelState, value: string) => {
-    updateValue(key, value);
+    updateEditorsContent(key, value);
   };
 
   const activeEditor = editorsPanelOptions.find(
@@ -78,7 +75,7 @@ export default function EditorsPanel({
       <div className="editor-content">
         {activeEditor && (
           <activeEditor.Component
-            value={value[activeTab]}
+            value={editorsContent[activeTab]}
             onChange={(value) => handleEditorChange(activeTab, value)}
           />
         )}
