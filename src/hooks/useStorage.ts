@@ -1,23 +1,45 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef } from "react";
 
-export function useStorage<T>(key: string, initialValue: T) {
-  const [storedValue, setStoredValue] = useState<T>(() => {
-    try {
-      const item = window.localStorage.getItem(key);
-      return item ? (JSON.parse(item) as T) : initialValue;
-    } catch (error) {
-      console.error("Error reading localStorage key “" + key + "”: ", error);
-      return initialValue;
-    }
-  });
+export function useStorage<T>(
+  key: string,
+  value: T,
+  setValue: (value: T) => void,
+  validate?: (value: unknown) => value is T,
+) {
+  const isInitialMount = useRef(true);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(key, JSON.stringify(storedValue));
-    } catch (error) {
-      console.error("Error setting localStorage key “" + key + "”: ", error);
-    }
-  }, [key, storedValue]);
+      const storedValue = localStorage.getItem(key);
 
-  return [storedValue, setStoredValue] as const;
+      if (storedValue !== null) {
+        const parsedValue = JSON.parse(storedValue);
+
+        if (validate && !validate(parsedValue)) {
+          console.warn(
+            `Invalid value for ${key} in localStorage:`,
+            parsedValue,
+          );
+          return;
+        }
+
+        setValue(parsedValue);
+      }
+    } catch (error) {
+      console.error(`Error retrieving ${key} from localStorage:`, error);
+    }
+  }, [key]);
+
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.error(`Error saving ${key} to localStorage:`, error);
+    }
+  }, [key, value]);
 }
