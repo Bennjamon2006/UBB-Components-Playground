@@ -1,10 +1,43 @@
 import { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import TechnicalModePreferencesContext from "./TechnicaModePreferencesContext";
+import { useStorage } from "../../hooks/useStorage";
 
 interface TechnicaModePreferencesProviderProps {
   children: ReactNode;
 }
+
+type TechnicalModePreferences = {
+  darkMode: boolean;
+  minimap: boolean;
+  wordWrap: boolean;
+  selectedStylesheets: string[];
+};
+
+const validateTechnicalModePreferences = (
+  value: unknown,
+): value is TechnicalModePreferences => {
+  if (
+    typeof value === "object" &&
+    value !== null &&
+    "darkMode" in value &&
+    "minimap" in value &&
+    "wordWrap" in value &&
+    "selectedStylesheets" in value
+  ) {
+    const { darkMode, minimap, wordWrap, selectedStylesheets } = value;
+
+    return (
+      typeof darkMode === "boolean" &&
+      typeof minimap === "boolean" &&
+      typeof wordWrap === "boolean" &&
+      Array.isArray(selectedStylesheets) &&
+      selectedStylesheets.every((item) => typeof item === "string")
+    );
+  }
+
+  return false;
+};
 
 export default function TechnicaModePreferencesProvider({
   children,
@@ -13,6 +46,18 @@ export default function TechnicaModePreferencesProvider({
   const [minimap, setMinimap] = useState(true);
   const [wordWrap, setWordWrap] = useState(true);
   const [selectedStylesheets, setSelectedStylesheets] = useState<string[]>([]);
+
+  useStorage(
+    "technicalModePreferences",
+    { darkMode, minimap, wordWrap, selectedStylesheets },
+    (value) => {
+      setDarkMode(value.darkMode);
+      setMinimap(value.minimap);
+      setWordWrap(value.wordWrap);
+      setSelectedStylesheets(value.selectedStylesheets);
+    },
+    validateTechnicalModePreferences,
+  );
 
   const addStylesheet = (stylesheet: string) => {
     setSelectedStylesheets((current) =>
